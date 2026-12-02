@@ -1,13 +1,9 @@
 {% extends "base.html" %}
 
-{% block title %}{{ trinket.name if trinket.name else "Your HTML Trinket" }}{% endblock %}
+{% block title %}{{ trinket.name if trinket.name else "Your HTML Snippet" }}{% endblock %}
 
 {% block extra_meta %}{% endblock %}
 {% block content %}
-  <div class="row fall-away hide">
-    <h2>Put Interactive HTML Anywhere on the Web</h2>
-  </div>
-
   <div id="trinket-row" class="preserve">
     <div id="trinket-container" style="height: 500px">
       <iframe id="trinket-iframe" src="/embed/html{% if trinket.id %}/{{trinket.id}}{% endif %}?sharePage=true&start=result&category=html&shareType=html{% if outputOnly %}&outputOnly=true{% endif %}{% if toggleCode %}&toggleCode=true{% endif %}{% if runMode %}&runMode={{ runMode }}{% endif %}{% if showInstructions %}&showInstructions=true{% endif %}{% if font %}&font={{font}}{% endif %}" width="100%" height="100%" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
