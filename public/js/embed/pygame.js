@@ -198,7 +198,7 @@ var serverTimeout = function() {
   if (state === "input" || state === "prompt") {
     jqconsole.AbortPrompt();
   }
-  jqconsole.Write("Connection to server timed out. Run trinket again to reconnect.\n");
+  jqconsole.Write("Connection to server timed out. Select Run again to reconnect.\n");
 
   api.pygame.disconnect();
 
@@ -511,7 +511,7 @@ function runCode() {
                   shell_connect_error : function() {
                     initConsoleOutput();
                     resetOnce = doneRunning(resetOnce, function() {
-                      jqconsole.Write("Connection to server failed. Run trinket to try again.\n");
+                      jqconsole.Write("Connection to server failed. Select Run to try again.\n");
                     });
                   }
                 }
@@ -572,7 +572,7 @@ function runCode() {
   api.pygame.getConnection(conn_options).then(function() {
   }, function(err) {
     done();
-    jqconsole.Write("Connection to server failed. Run trinket to try again.\n");
+    jqconsole.Write("Connection to server failed. Select Run to try again.\n");
   });
 
   // if this is not an autorun and the dom focus has not changed

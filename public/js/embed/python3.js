@@ -288,15 +288,14 @@ function runCode() {
           },
           shell_connect_error : function() {
             resetOnce = doneRunning(resetOnce, function() {
-              jqconsole.Write("Server connection lost. Click Run to try again.\n", 'jqconsole-error');
+              jqconsole.Write("Connection to server failed. Select Run to try again.\n", 'jqconsole-error');
             });
           }
         }
     );
   }, function(err) {
     done();
-    var errorMsg = err && err.message ? err.message : "Connection to server failed.";
-    jqconsole.Write(errorMsg + "\n\nClick Run to try again.\n", 'jqconsole-error');
+    jqconsole.Write("Connection to server failed. Select Run to try again.\n", 'jqconsole-error');
   });
 
   // if this is not an autorun and the dom focus has not changed
@@ -342,7 +341,7 @@ function runConsole() {
     if (state === "input" || state === "prompt") {
       jqconsole.AbortPrompt();
     }
-    jqconsole.Write("Connection to server timed out. Run trinket again to reconnect.\n");
+    jqconsole.Write("Connection to server timed out. Select Run again to reconnect.\n");
     api.python3.disconnect();
   }
 
@@ -441,7 +440,7 @@ function runConsole() {
         }
       },
       shell_connect_error : function() {
-        jqconsole.Write("Server connection lost. Click Run to try again.\n", 'jqconsole-error');
+        jqconsole.Write("Connection to server failed. Select Run to try again.\n", 'jqconsole-error');
       },
       multiline_callback : function(input, cb) {
         options_callback();
@@ -499,8 +498,7 @@ function runConsole() {
     });
   }, function(err) {
     done();
-    var errorMsg = err && err.message ? err.message : "Connection to server failed.";
-    jqconsole.Write(errorMsg + "\n\nClick Run to try again.\n", 'jqconsole-error');
+    jqconsole.Write("Connection to server failed. Select Run to try again.\n", 'jqconsole-error');
   });
 }
 
