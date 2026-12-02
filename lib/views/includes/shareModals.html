@@ -5,7 +5,7 @@
     <li data-value="outputOnly">Only show output (hide the <span class="blocksOrCode">{{ blocksOrCode }}</span>)</li>
     <li data-value="toggleCode">Only show <span class="blocksOrCode">{{ blocksOrCode }}</span> or output (let users toggle between them)</li>
   </ul>
-  <div id="shareModal" class="reveal-modal {{modalWidth if modalWidth else 'full'}}" data-reveal {% if not noCssTop %}data-css-top="0"{% endif %} {% if not noOffset %}data-offset="0"{% endif %} role="dialog" aria-label="Share Trinket Link Dialog">
+  <div id="shareModal" class="reveal-modal {{modalWidth if modalWidth else 'full'}}" data-reveal {% if not noCssTop %}data-css-top="0"{% endif %} {% if not noOffset %}data-offset="0"{% endif %} role="dialog" aria-label="Share Link Dialogue">
     <div class="row">
       <div class="small-12 columns">
         <div class="row">
@@ -14,7 +14,7 @@
         <form>
           <div class="row">
             <label for="shareURL"><i>Copy the link below to share your code</i></label>
-            <div id="shareUrl" class="faux-input" data-metric="linkShares" role="textbox" tabindex="0" aria-label="Copy this link to share your trinket."></div>
+            <div id="shareUrl" class="faux-input" data-metric="linkShares" role="textbox" tabindex="0" aria-label="Copy this link to share."></div>
           </div>
           <div class="row">
             <fieldset>
@@ -50,7 +50,7 @@
     </div>
     <a class="close-reveal-modal">&#215;</a>
   </div>
-  <div id="embedModal" class="reveal-modal {{modalWidth if modalWidth else 'full'}}" data-reveal {% if not noCssTop %}data-css-top="0"{% endif %} {% if not noOffset %}data-offset="0"{% endif %} role="dialog" aria-label="Embed Trinket Dialog">
+  <div id="embedModal" class="reveal-modal {{modalWidth if modalWidth else 'full'}}" data-reveal {% if not noCssTop %}data-css-top="0"{% endif %} {% if not noOffset %}data-offset="0"{% endif %} role="dialog" aria-label="Embed Dialogue">
     <div class="row">
       <span class="modal-title" role="heading">Embed Your Code!</span>
     </div>
@@ -60,7 +60,7 @@
       </div>
       <div class="row">
         <div class="small-12 columms">
-          <div id="embedCode" class="faux-input textarea" data-metric="embedShares" role="textbox" aria-multiline="false" tabindex="0" aria-label="Copy this embed code"></div>
+          <div id="embedCode" class="faux-input textarea" data-metric="embedShares" role="textbox" aria-multiline="false" tabindex="0" aria-label="Copy this embed code."></div>
         </div>
       </div>
       <div class="row">
@@ -83,7 +83,7 @@
           <option value="toggleCode">Only show {{ blocksOrCode }} or output (let users toggle between them)</option>
         </select>
         {% if autorunOption or config.app.autorun.indexOf(lang) >= 0 %}
-        <input type="checkbox" id="autorunEmbedToggle" name="autorunEmbed" class="checkboxToggle" value="embedCode" /><label for="autorunEmbedToggle">Auto run trinket when loaded</label>
+        <input type="checkbox" id="autorunEmbedToggle" name="autorunEmbed" class="checkboxToggle" value="embedCode" /><label for="autorunEmbedToggle">Auto run when loaded</label>
         {% endif %}
         {% if hideGeneratedCodeOption or config.app.hideGeneratedCode.indexOf(lang) >= 0 %}
         <input type="checkbox" id="hideGeneratedCodeEmbedToggle" name="hideGeneratedCodeEmbed" class="checkboxToggle" value="embedCode" /><label for="hideGeneratedCodeEmbedToggle">Do not show generated python</label>
@@ -98,7 +98,7 @@
     </form>
     <a class="close-reveal-modal">&#215;</a>
   </div>
-  {% if emailEnabled %}<div id="emailModal" class="reveal-modal {{modalWidth if modalWidth else 'full'}}" data-reveal {% if not noCssTop %}data-css-top="0"{% endif %} {% if not noOffset %}data-offset="0"{% endif %} role="dialog" aria-label="Email Trinket Dialog">
+  {% if emailEnabled %}<div id="emailModal" class="reveal-modal {{modalWidth if modalWidth else 'full'}}" data-reveal {% if not noCssTop %}data-css-top="0"{% endif %} {% if not noOffset %}data-offset="0"{% endif %} role="dialog" aria-label="Email Dialogue">
     <div class="row first-row">
      <span class="modal-title" role="heading">Email Your Code!</span>
     </div>
