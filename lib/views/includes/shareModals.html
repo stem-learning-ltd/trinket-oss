@@ -14,7 +14,7 @@
         <form>
           <div class="row">
             <label for="shareURL"><i>Copy the link below to share your code</i></label>
-            <div id="shareUrl" class="faux-input" data-metric="linkShares" role="textbox" tabindex="0" aria-label="Copy this link to share."></div>
+            <div id="shareUrl" class="faux-input" data-metric="linkShares" role="textbox" tabindex="0" aria-label="Copy this link to share your snippet."></div>
           </div>
           <div class="row">
             <fieldset>
@@ -83,7 +83,7 @@
           <option value="toggleCode">Only show {{ blocksOrCode }} or output (let users toggle between them)</option>
         </select>
         {% if autorunOption or config.app.autorun.indexOf(lang) >= 0 %}
-        <input type="checkbox" id="autorunEmbedToggle" name="autorunEmbed" class="checkboxToggle" value="embedCode" /><label for="autorunEmbedToggle">Auto run when loaded</label>
+        <input type="checkbox" id="autorunEmbedToggle" name="autorunEmbed" class="checkboxToggle" value="embedCode" /><label for="autorunEmbedToggle">Auto run snippet when loaded</label>
         {% endif %}
         {% if hideGeneratedCodeOption or config.app.hideGeneratedCode.indexOf(lang) >= 0 %}
         <input type="checkbox" id="hideGeneratedCodeEmbedToggle" name="hideGeneratedCodeEmbed" class="checkboxToggle" value="embedCode" /><label for="hideGeneratedCodeEmbedToggle">Do not show generated python</label>

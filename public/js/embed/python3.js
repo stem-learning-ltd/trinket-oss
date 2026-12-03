@@ -232,7 +232,7 @@ function runCode() {
           script_error : function(data) {
             if (data.type && data.type === 'pygame') {
               resetOnce = doneRunning(resetOnce, function() {
-                api.showMessage('info', 'It looks like you\'re using a Python 3 visual module. Would you like to <a href="/pygame" class="text-link" target="_blank">run this code in a Pygame trinket</a>?');
+                api.showMessage('info', 'It looks like you\'re using a Python 3 visual module. Would you like to <a href="/pygame" class="text-link" target="_blank">run this code in a Pygame snippet</a>?');
               });
             }
             else {
@@ -393,7 +393,7 @@ function runConsole() {
       },
       done_error_handler : function(data) {
         if (data.type && data.type === 'pygame') {
-          jqconsole.Write('It looks like you\'re using a Python 3 visual module. Would you like to <a href="/pygame" class="text-link" target="_blank">run this code in a Pygame trinket</a>?', 'jqconsole-info', false);
+          jqconsole.Write('It looks like you\'re using a Python 3 visual module. Would you like to <a href="/pygame" class="text-link" target="_blank">run this code in a Pygame snippet</a>?', 'jqconsole-info', false);
         }
         else {
           data.error = data.error.replace(/</g, '&lt;');
