@@ -730,7 +730,7 @@ $('document').ready(function() {
           throw new Error('fullscreen unavailable');
         }
       } catch(e) {
-        if (confirm('Your browser does not support fullscreen mode. Would you like to open this trinket in a new window?')) {
+        if (confirm('Your browser does not support fullscreen mode. Would you like to open this snippet in a new window?')) {
           var url = window.location.href;
           // if trinket has been modified, keep the modifications when loading
           // the new page by by stuffing them into the hash
@@ -756,7 +756,7 @@ $('document').ready(function() {
       if (this._trinket && this._trinket.name) {
         filename = this._trinket.name + "-" + filename;
       }
-      filename = "Trinket Download-" + filename;
+      filename = "Download-" + filename;
 
       // Track analytics
       self.callAnalytics('Interaction', 'Click', 'Download');

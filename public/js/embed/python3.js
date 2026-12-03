@@ -232,7 +232,7 @@ function runCode() {
           script_error : function(data) {
             if (data.type && data.type === 'pygame') {
               resetOnce = doneRunning(resetOnce, function() {
-                api.showMessage('info', 'It looks like you\'re using a Python 3 visual module. Would you like to <a href="/pygame" class="text-link" target="_blank">run this code in a Pygame trinket</a>?');
+                api.showMessage('info', 'It looks like you\'re using a Python 3 visual module. Would you like to <a href="/pygame" class="text-link" target="_blank">run this code in a Pygame snippet</a>?');
               });
             }
             else {
@@ -288,15 +288,14 @@ function runCode() {
           },
           shell_connect_error : function() {
             resetOnce = doneRunning(resetOnce, function() {
-              jqconsole.Write("Server connection lost. Click Run to try again.\n", 'jqconsole-error');
+              jqconsole.Write("Connection to server failed. Select Run to try again.\n", 'jqconsole-error');
             });
           }
         }
     );
   }, function(err) {
     done();
-    var errorMsg = err && err.message ? err.message : "Connection to server failed.";
-    jqconsole.Write(errorMsg + "\n\nClick Run to try again.\n", 'jqconsole-error');
+    jqconsole.Write("Connection to server failed. Select Run to try again.\n", 'jqconsole-error');
   });
 
   // if this is not an autorun and the dom focus has not changed
@@ -342,7 +341,7 @@ function runConsole() {
     if (state === "input" || state === "prompt") {
       jqconsole.AbortPrompt();
     }
-    jqconsole.Write("Connection to server timed out. Run trinket again to reconnect.\n");
+    jqconsole.Write("Connection to server timed out. Select Run again to reconnect.\n");
     api.python3.disconnect();
   }
 
@@ -394,7 +393,7 @@ function runConsole() {
       },
       done_error_handler : function(data) {
         if (data.type && data.type === 'pygame') {
-          jqconsole.Write('It looks like you\'re using a Python 3 visual module. Would you like to <a href="/pygame" class="text-link" target="_blank">run this code in a Pygame trinket</a>?', 'jqconsole-info', false);
+          jqconsole.Write('It looks like you\'re using a Python 3 visual module. Would you like to <a href="/pygame" class="text-link" target="_blank">run this code in a Pygame snippet</a>?', 'jqconsole-info', false);
         }
         else {
           data.error = data.error.replace(/</g, '&lt;');
@@ -441,7 +440,7 @@ function runConsole() {
         }
       },
       shell_connect_error : function() {
-        jqconsole.Write("Server connection lost. Click Run to try again.\n", 'jqconsole-error');
+        jqconsole.Write("Connection to server failed. Select Run to try again.\n", 'jqconsole-error');
       },
       multiline_callback : function(input, cb) {
         options_callback();
@@ -499,8 +498,7 @@ function runConsole() {
     });
   }, function(err) {
     done();
-    var errorMsg = err && err.message ? err.message : "Connection to server failed.";
-    jqconsole.Write(errorMsg + "\n\nClick Run to try again.\n", 'jqconsole-error');
+    jqconsole.Write("Connection to server failed. Select Run to try again.\n", 'jqconsole-error');
   });
 }
 

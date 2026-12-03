@@ -1,20 +1,9 @@
 {% extends "base.html" %}
 
-{% block title %}{{ trinket.name if trinket.name else "Your Python Trinket" }}{% endblock %}
+{% block title %}{{ trinket.name if trinket.name else "Your Python Snippet" }}{% endblock %}
 
 {% block extra_meta %}{% endblock %}
 {% block content %}
-
-  <div class="row fall-away hide">
-    <h2>
-      {% block trinket_heading %}Put Interactive Python Anywhere on the Web{% endblock %}
-    </h2>
-    <p class="lead">
-      {% block trinket_subheading %}
-      Customise the code below!
-      {% endblock %}
-    </p>
-  </div>
 
   <div id="trinket-row" class="preserve">
     <div id="trinket-container" style="height: {% block trinket_height %}500{% endblock %}px">

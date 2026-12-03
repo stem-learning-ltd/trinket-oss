@@ -1,21 +1,9 @@
 {% extends "base.html" %}
 
-{% block title %}{{ trinket.name if trinket.name else "Your Pygame Trinket" }}{% endblock %}
+{% block title %}{{ trinket.name if trinket.name else "Your Pygame Snippet" }}{% endblock %}
 
 {% block extra_meta %}{% endblock %}
 {% block content %}
-
-  <!-- header-flex class? -->
-  <div class="row fall-away hide">
-    <h2>
-      {% block trinket_heading %}Put Interactive Pygame Anywhere on the Web{% endblock %}
-    </h2>
-    <p class="lead">
-      {% block trinket_subheading %}
-      Customise the code below!
-      {% endblock %}
-    </p>
-  </div>
 
   <div id="trinket-row" class="preserve">
     <div id="trinket-container" style="height: {% block trinket_height %}500{% endblock %}px">
