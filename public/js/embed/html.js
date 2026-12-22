@@ -81,11 +81,26 @@ function buildLocalDocument(files, assetMap, outputPage) {
   return html;
 }
 
+function buildAssetMap() {
+  var assets   = editor.assets()
+    , assetMap = {};
+
+  for (var i = 0; i < assets.length; i++) {
+    assetMap[assets[i].name] = assets[i].url;
+  }
+
+  return assetMap;
+}
+
 /**
  * Run code using local sandboxed iframe (srcdoc)
+ * hash: optional fragment to scroll to once the page has loaded
  */
-function runCodeLocal(files, assetMap, outputPage) {
+function runCodeLocal(files, assetMap, outputPage, hash) {
   var html = buildLocalDocument(files, assetMap, outputPage);
+
+  // Let links to the snippet's other pages work (see html-pages.js)
+  html = HtmlPages.injectNavigation(html, { hash: hash });
 
   // Use srcdoc for sandboxed rendering
   $('#htmlOutput').attr('srcdoc', html);
@@ -126,18 +141,36 @@ function runCodeExternal(files, assetMap, outputPage) {
     });
 }
 
+/**
+ * Show another page of the snippet when a link in the output asks for it
+ * (local mode only; see html-pages.js)
+ */
+function handleNavigationMessage(event) {
+  var frame = document.getElementById('htmlOutput');
+
+  // A sandboxed frame's origin is "null", so check where the message came from instead
+  if (!frame || event.source !== frame.contentWindow) return;
+
+  var files  = editor.getAllFiles()
+    , target = HtmlPages.resolveNavigation(event.data, files);
+
+  if (!target) return;
+
+  if (target.missing) {
+    $('#htmlOutput').attr('srcdoc', HtmlPages.missingPageDocument(target.missing));
+    return;
+  }
+
+  runCodeLocal(files, buildAssetMap(), target.page, target.hash);
+}
+
 function runCode() {
   $('.reveal-modal').foundation('reveal', 'close');
 
   var prog       = api.getValue()
     , files      = editor.getAllFiles()
-    , assets     = editor.assets()
     , outputPage = mainFile
-    , assetMap   = {};
-
-  for (var i = 0; i < assets.length; i++) {
-    assetMap[assets[i].name] = assets[i].url;
-  }
+    , assetMap   = buildAssetMap();
 
   // Determine output page from active tab
   var activeTab = editor.activeTab();
@@ -195,6 +228,10 @@ window.TrinketAPI = {
       , tabSize              : window.userSettings && window.userSettings.htmlTab || 2
       , lineWrapping         : window.userSettings && window.userSettings.lineWrapping || false
     }).data('trinket-codeEditor');
+
+    if (trinketSandboxConfig.mode === 'local') {
+      window.addEventListener('message', handleNavigationMessage);
+    }
 
     $(document).on('trinket.code.edit',    $.proxy(this.showCode, this));
     $(document).on('trinket.code.run',     $.proxy(this.showResult, this));
